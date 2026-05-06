@@ -1,0 +1,39 @@
+/* [1. 화면 전환 효과] 페이지가 나타날 때 부드럽게 올라오게 만듭니다 */
+.page { 
+    display: none; /* 기본적으로는 모든 페이지를 숨깁니다 */
+}
+
+.page.active { 
+    display: block; /* 'active'라는 이름표가 붙은 페이지만 보여줍니다 */
+    animation: fadeIn 0.5s ease-out; /* 0.5초 동안 아래에서 위로 나타납니다 */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); } /* 시작: 투명하고 20픽셀 아래에 있음 */
+    to { opacity: 1; transform: translateY(0); }     /* 끝: 선명해지고 원래 위치로 옴 */
+}
+
+/* [2. 스크롤 되었을 때 메뉴바 디자인] */
+#navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95); /* 흰색 배경을 95% 정도 채웁니다 */
+    backdrop-filter: blur(10px);          /* 배경을 흐릿하게 해서 세련되게 만듭니다 */
+    padding: 1rem 0;                      /* 메뉴바 위아래 간격을 줄입니다 */
+    color: #1e293b;                       /* 글자색을 진한 회색으로 바꿉니다 */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* 바닥에 살짝 그림자를 줍니다 */
+}
+
+/* 스크롤 되었을 때 메뉴 버튼 색상도 검정색 계열로 바꿉니다 */
+#navbar.scrolled .nav-btn, #navbar.scrolled .logo { 
+    color: #1e293b; 
+}
+
+/* [3. 현재 보고 있는 메뉴 강조] 파란색으로 진하게 표시합니다 */
+.active-nav { 
+    color: #3b82f6 !important; 
+    font-weight: 800; 
+}
+
+/* [4. 특수한 텍스트 스타일] 홈 화면의 테두리 글자 설정입니다 */
+.outline-text { 
+    -webkit-text-stroke: 1px white; 
+}
